@@ -1,0 +1,191 @@
+[
+  {
+    "file": "01_harbor_HP-20417.pdf",
+    "invoices": [
+      {
+        "vendor_name": "Harbor Produce Co.",
+        "invoice_number": "HP-20417",
+        "invoice_date": "2026-12-11",
+        "total": 382.5
+      }
+    ],
+    "expect_issues": [],
+    "note": "clean PDF"
+  },
+  {
+    "file": "02_delmar_DRS-88213.pdf",
+    "invoices": [
+      {
+        "vendor_name": "Delmar Restaurant Supply",
+        "invoice_number": "DRS-88213",
+        "invoice_date": "2026-12-08",
+        "total": 352.41,
+        "subtotal": 303.0,
+        "tax": 22.41
+      }
+    ],
+    "expect_issues": [
+      "total_mismatch"
+    ],
+    "note": "planted arithmetic error"
+  },
+  {
+    "file": "03_scan_copper_kettle.pdf",
+    "invoices": [
+      {
+        "vendor_name": "Copper Kettle Coffee Roasters",
+        "invoice_number": "CK-1193",
+        "invoice_date": "2026-12-13",
+        "total": 438.0
+      }
+    ],
+    "expect_issues": [],
+    "note": "skewed scan"
+  },
+  {
+    "file": "04_email_body_bluepeak.eml",
+    "invoices": [
+      {
+        "vendor_name": "Bluepeak Linen Services",
+        "invoice_number": "BL-55102",
+        "invoice_date": "2026-12-14",
+        "total": 154.26
+      }
+    ],
+    "expect_issues": [],
+    "note": "invoice in email body"
+  },
+  {
+    "file": "05_email_with_pdf_harbor.eml",
+    "invoices": [
+      {
+        "vendor_name": "Harbor Produce Co.",
+        "invoice_number": "HP-20488",
+        "invoice_date": "2026-12-15",
+        "total": 144.4
+      }
+    ],
+    "expect_issues": [],
+    "note": "PDF attachment + chatter"
+  },
+  {
+    "file": "06_resent_duplicate_harbor.eml",
+    "invoices": [
+      {
+        "vendor_name": "Harbor Produce Co.",
+        "invoice_number": "HP-20417",
+        "invoice_date": "2026-12-11",
+        "total": 382.5
+      }
+    ],
+    "expect_issues": [
+      "duplicate"
+    ],
+    "note": "resent duplicate of 01"
+  },
+  {
+    "file": "07_statement_northside.xlsx",
+    "invoices": [
+      {
+        "vendor_name": "Northside Dairy LLC",
+        "invoice_number": "ND-7781",
+        "invoice_date": "2026-11-27",
+        "total": 212.4
+      },
+      {
+        "vendor_name": "Northside Dairy LLC",
+        "invoice_number": "ND-7802",
+        "invoice_date": "2026-12-04",
+        "total": 198.75
+      },
+      {
+        "vendor_name": "Northside Dairy LLC",
+        "invoice_number": "ND-7826",
+        "invoice_date": "2026-12-11",
+        "total": 341.1
+      }
+    ],
+    "expect_issues": [],
+    "note": "spreadsheet with 3 invoices"
+  },
+  {
+    "file": "08_unknown_vendor.csv",
+    "invoices": [
+      {
+        "vendor_name": "Sunfield Greens",
+        "invoice_number": "SFG-301",
+        "invoice_date": "2026-12-12",
+        "total": 153.0
+      }
+    ],
+    "expect_issues": [
+      "unknown_vendor"
+    ],
+    "note": "new supplier not on list"
+  },
+  {
+    "file": "09_newsletter.eml",
+    "invoices": [],
+    "expect_issues": [],
+    "note": "not an invoice"
+  },
+  {
+    "file": "10_delmar_equipment.pdf",
+    "invoices": [
+      {
+        "vendor_name": "Delmar Restaurant Supply",
+        "invoice_number": "DRS-88390",
+        "invoice_date": "2026-12-16",
+        "total": 9688.38
+      }
+    ],
+    "expect_issues": [
+      "over_threshold"
+    ],
+    "note": "large amount"
+  },
+  {
+    "file": "11_credit_note_kettle.pdf",
+    "invoices": [
+      {
+        "vendor_name": "Copper Kettle Coffee Roasters",
+        "invoice_number": "CN-0087",
+        "invoice_date": "2026-12-15",
+        "total": -62.0
+      }
+    ],
+    "expect_issues": [],
+    "note": "credit note, negative total"
+  },
+  {
+    "file": "12_line_math_bluepeak.pdf",
+    "invoices": [
+      {
+        "vendor_name": "Bluepeak Linen Services",
+        "invoice_number": "BL-55160",
+        "invoice_date": "2026-12-16",
+        "total": 83.35,
+        "subtotal": 77.0,
+        "tax": 6.35,
+        "line_items": [
+          {
+            "description": "Aprons, bistro black",
+            "quantity": 10,
+            "unit_price": 4.1,
+            "amount": 41.0
+          },
+          {
+            "description": "Tablecloths 54x54",
+            "quantity": 12,
+            "unit_price": 2.75,
+            "amount": 36.0
+          }
+        ]
+      }
+    ],
+    "expect_issues": [
+      "line_math"
+    ],
+    "note": "12 x 2.75 is 33.00, not 36.00"
+  }
+]

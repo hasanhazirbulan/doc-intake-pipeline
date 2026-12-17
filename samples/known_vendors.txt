@@ -1,0 +1,6 @@
+# Approved suppliers (one per line). Anyone else goes to review.
+Harbor Produce Co.
+Bluepeak Linen Services
+Northside Dairy LLC
+Copper Kettle Coffee Roasters
+Delmar Restaurant Supply

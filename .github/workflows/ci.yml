@@ -1,0 +1,29 @@
+name: Intake CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: intake, POSTGRES_PASSWORD: intake, POSTGRES_DB: intake }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U intake" --health-interval 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://intake:intake@localhost:5432/intake
+      EXTRACTOR: stub
+      EXPORT_DIR: /tmp/exports
+      INBOX_DIR: /tmp/inbox
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Demo run against Postgres (stub extractor, no API key)
+        run: |
+          python scripts/make_samples.py
+          mkdir -p /tmp/inbox && cp samples/inbox/* /tmp/inbox/
+          python -m app.worker --once
+          python scripts/check_demo.py

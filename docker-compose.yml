@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: intake
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-intake}
+      POSTGRES_DB: intake
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    ports:
+      - "127.0.0.1:5432:5432"   # for Retool / psql on this machine; see docs/retool.md
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U intake"]
+      interval: 3s
+      retries: 20
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://intake:${POSTGRES_PASSWORD:-intake}@db:5432/intake
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./exports:/srv/exports
+      - ./samples:/srv/samples:ro
+    depends_on:
+      db: { condition: service_healthy }
+
+  worker:
+    build: .
+    command: ["python", "-m", "app.worker", "--interval", "15"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://intake:${POSTGRES_PASSWORD:-intake}@db:5432/intake
+    volumes:
+      - ./inbox:/srv/inbox
+      - ./exports:/srv/exports
+      - ./samples:/srv/samples:ro
+    depends_on:
+      db: { condition: service_healthy }
+
+volumes:
+  pgdata:

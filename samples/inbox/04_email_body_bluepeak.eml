@@ -1,0 +1,26 @@
+From: billing@bluepeak.example
+To: invoices@cornertable.example
+Subject: Invoice BL-55102
+Date: Mon, 14 Dec 2026 09:14:00 -0500
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi team,
+
+Please find this week's linen invoice below.
+
+Invoice #: BL-55102
+Invoice date: 12/14/2026
+Due: net 15
+
+Napkins, white (200)    2 x 34.00 = 68.00
+Chef coats laundered    14 x 3.25 = 45.50
+Bar towels (100)        1 x 29.00 = 29.00
+Subtotal 142.50
+Tax 11.76
+Total 154.26
+
+Thanks!
+Dana
+Bluepeak Linen Services
