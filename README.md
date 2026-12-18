@@ -28,6 +28,17 @@ Small businesses get supplier invoices as PDFs, phone scans, emails and spreadsh
 
 **Scope:** supplier invoices for one business, USD amounts, export as a bills import CSV or a webhook. There are no user accounts on the API or the review page. Keep it on localhost or behind your own auth.
 
+## Project retrospective
+
+**Problem.** AP teams retype invoices and must catch arithmetic errors and duplicates.
+
+**Engineering decision & trade-off.** Separate model extraction from deterministic validations and human review.
+
+**What changed / evidence.** Answer-key replay: 12 documents, 13 invoices, 8 passed and 5 flagged. Not a Claude accuracy or customer savings claim.
+
+**What I would do differently today.** Use blind holdout extraction and measure wrong-field auto-approvals and reviewer time; add PO matching.
+
+
 ## Fix a flagged invoice
 
 ![Recording of the review page: the reviewer opens the Delmar invoice flagged for a total mismatch, sees the original PDF next to the fields, types the correct total 325.41, approves it, then opens the Bluepeak invoice flagged for line math](docs/media/review-demo.gif)
